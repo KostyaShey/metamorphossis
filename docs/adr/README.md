@@ -47,3 +47,4 @@ When an AI agent is invoked to make modifications, implement features, or refact
 | [0033](0033-media-visibility-toggle-fix.md) | Fix Media Visibility Toggle Consistency | 2026-12-16 | **Accepted** | Added explicit enabled flags to media/merch entries and missing caption admin field |
 | [0034](0034-hero-settings-collection.md) | Move Hero Settings to Dedicated Admin Collection | 2026-12-16 | **Accepted** | Created Hero Settings collection; Global collection now holds global + theme |
 | [0035](0035-github-cms-backend.md) | GitHub Backend for Decap CMS | 2026-12-18 | **Accepted** | Switched Decap CMS backend from git-gateway to GitHub with main branch and repo placeholder |
+| [0036](0036-upgrade-astro-typescript-and-patch-advisories.md) | Upgrade Astro and TypeScript and Patch Dependency Advisories | 2026-12-18 | **Accepted** | Upgraded Astro 7.5.2 + TypeScript 7.1.2, overrode vulnerable css-select/css-what, requires Node >=22.23.4 |

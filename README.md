@@ -6,8 +6,8 @@ Built with [Astro](https://astro.build) (static output), vanilla CSS, TypeScript
 
 ## Requirements
 
-- Node.js 22+
-- npm
+- Node.js 22.23.4+ (required by Astro 7.5)
+- npm 9.6.5+
 
 ## Local Development
 
