@@ -1,0 +1,54 @@
+{
+  "sectionsOrder": [
+    {
+      "id": "events",
+      "label": "Shows",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "enabled": true,
+      "order": 3
+    },
+    {
+      "id": "gallery",
+      "label": "Media",
+      "enabled": true,
+      "order": 4
+    },
+    {
+      "id": "critics",
+      "label": "From Our Audience",
+      "enabled": true,
+      "order": 5
+    },
+    {
+      "id": "newsletter",
+      "label": "Stay In Touch",
+      "enabled": true,
+      "order": 6
+    }
+  ],
+  "seo": {
+    "siteName": "Metamorphossis",
+    "metaTitle": "Metamorphossis — Dance Performance",
+    "metaDescription": "Metamorphossis is an evocative contemporary dance and physical theater production exploring transformation, bodily sculpture, and theatrical resonance.",
+    "metaKeywords": "Metamorphossis, contemporary dance, physical theater, dance performance, live performance, performing arts",
+    "author": "Metamorphossis",
+    "robots": "index, follow",
+    "canonicalUrl": "https://metamorphossis.art/",
+    "themeColor": "#050505",
+    "ogType": "website",
+    "ogTitle": "Metamorphossis — Dance Performance",
+    "ogDescription": "An evocative physical journey exploring transformation, bodily sculpture, and theatrical resonance.",
+    "ogImage": "/assets/images/hero.jpg",
+    "ogImageAlt": "Metamorphossis contemporary dance performance on stage",
+    "twitterCard": "summary_large_image",
+    "twitterTitle": "Metamorphossis — Dance Performance",
+    "twitterDescription": "An evocative physical journey exploring transformation, bodily sculpture, and theatrical resonance.",
+    "twitterImage": "/assets/images/hero.jpg",
+    "twitterImageAlt": "Metamorphossis contemporary dance performance on stage"
+  }
+}

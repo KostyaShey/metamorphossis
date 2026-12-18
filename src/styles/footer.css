@@ -1,0 +1,95 @@
+/* ==========================================================
+   SITE FOOTER
+   ========================================================== */
+.site-footer {
+  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  padding: 4.5rem 0 3rem;
+  background: var(--footer-bg, #020202);
+  color: var(--footer-text-color, var(--text-white, #ffffff));
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2.5rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.foot-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0.35rem 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--footer-muted-text, rgba(255, 255, 255, 0.65));
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.foot-link:hover {
+  color: var(--footer-accent, var(--color-pink));
+}
+
+.cms-highlight {
+  color: var(--footer-accent, var(--color-pink));
+  border-bottom: 1px dashed var(--footer-accent, var(--color-pink));
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--footer-text-color, #ffffff);
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.social-btn:hover {
+  background-color: var(--footer-accent, var(--color-pink));
+  border-color: var(--footer-accent, var(--color-pink));
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.brand-sign {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--footer-text-color, #ffffff);
+}
+
+.copy-text {
+  font-size: 0.78rem;
+  color: var(--footer-muted-text, var(--text-muted, rgba(255, 255, 255, 0.4)));
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,402 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import GalleryLightbox from '../components/GalleryLightbox.astro';
+import { getCollection } from 'astro:content';
+import performanceInfo from '../data/settings/performance.json';
+import globalSettings from '../data/settings/global.json';
+
+const titleLine1 = performanceInfo.titleLine1 || "META";
+const titleLine2 = performanceInfo.titleLine2 || "MORPHOSIS";
+const titleLine2Mid = Math.ceil(titleLine2.length / 2);
+const titleLine2Parts = [titleLine2.slice(0, titleLine2Mid), titleLine2.slice(titleLine2Mid)];
+
+// Default section configuration fallback
+const defaultSectionsOrder = [
+  { id: "events", label: "Shows", enabled: true, order: 1 },
+  { id: "merch", label: "Merch", enabled: true, order: 2 },
+  { id: "about", label: "About", enabled: true, order: 3 },
+  { id: "gallery", label: "Media", enabled: true, order: 4 },
+  { id: "critics", label: "From Our Audience", enabled: true, order: 5 },
+  { id: "newsletter", label: "Stay In Touch", enabled: true, order: 6 }
+];
+
+// Resolved sections configuration
+const rawSectionsOrder = globalSettings.sectionsOrder || defaultSectionsOrder;
+const sortedSections = [...rawSectionsOrder].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+const activeSections = sortedSections.filter(s => s.enabled !== false);
+
+// Fetch items within collections (filtering out disabled items)
+const rawEvents = await getCollection('events', ({ data }) => data.enabled !== false);
+const events = rawEvents.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+
+const rawMerch = await getCollection('merch', ({ data }) => data.enabled !== false);
+const merch = rawMerch.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+
+const rawGallery = await getCollection('gallery', ({ data }) => data.enabled !== false);
+const gallery = rawGallery.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+
+const rawTestimonials = await getCollection('testimonials', ({ data }) => data.enabled !== false);
+const testimonials = rawTestimonials.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+
+const activeSectionIds = new Set(activeSections.map((sec) => sec.id));
+const rawFooterLinks = await getCollection('footerLinks', ({ data }) => data.enabled !== false);
+const footerLinks = rawFooterLinks
+  .filter((link) => activeSectionIds.has(link.data.sectionKey))
+  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
+  .map((link) => ({ id: link.id, ...link.data }));
+---
+
+<Layout title={`${performanceInfo.brandName} — Dance Performance`} description={performanceInfo.tagline}>
+  <Header
+    brandName={performanceInfo.brandName}
+    ctaLabel={performanceInfo.primaryCtaLabel || "BOOK ME"}
+    ctaUrl={performanceInfo.primaryCtaUrl || "#events"}
+    instagramUrl={performanceInfo.instagramUrl}
+    youtubeUrl={performanceInfo.youtubeUrl}
+    facebookUrl={performanceInfo.facebookUrl}
+    telegramUrl={performanceInfo.telegramUrl}
+    navItems={sortedSections}
+  />
+
+  <main id="main-content" class="page-main" tabindex="-1">
+    <!-- ========================================================
+         HERO SECTION (Always anchored at top)
+         ======================================================== -->
+    <section class="hero-section">
+      <div
+        class="hero-bg"
+        style={`background-image: url('${performanceInfo.heroImage || "/assets/images/hero.jpg"}')`}
+        aria-hidden="true"
+      >
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-inner container">
+        <p class="hero-eyebrow">{performanceInfo.eyebrow || "FROM THE HOUSE OF MORGANA"}</p>
+
+        <h1 class="hero-titles" aria-label={`${titleLine1} ${titleLine2}`}>
+          <span class="hero-word word-1" aria-hidden="true">
+            <span class="hero-word-inner">{titleLine1}</span>
+          </span>
+          <span class="hero-word word-2" aria-hidden="true">
+            <span class="hero-word-inner">
+              <span class="hero-word-part">{titleLine2Parts[0]}</span><span class="hero-word-part">{titleLine2Parts[1]}</span>
+            </span>
+          </span>
+        </h1>
+
+        <div class="hero-slogan-wrap">
+          <span class="hero-slogan">{performanceInfo.slogan || "LET THEM HAVE IT"}</span>
+        </div>
+
+        <p class="hero-description">{performanceInfo.tagline}</p>
+
+        <div class="hero-cta-group">
+          <a href="#events" class="btn btn-white">Upcoming Events</a>
+          <a href={performanceInfo.primaryCtaUrl || "#events"} class="btn btn-pink">
+            {performanceInfo.primaryCtaLabel || "Book Me"}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         DYNAMICALLY ORDERED & TOGGLEABLE COLLECTIONS / SECTIONS
+         ======================================================== -->
+    {activeSections.map((sec) => {
+      // 1. UPCOMING EVENTS
+      if (sec.id === 'events' && events.length > 0) {
+        return (
+          <section id="events" class="section events-section">
+            <div class="container">
+              <div class="section-heading">
+                <h2 class="title-massive">Upcoming Events</h2>
+                <p class="section-lead">Experience the physical illusion and living choreography on stage</p>
+              </div>
+
+              <div class="events-list">
+                {events.map((event) => (
+                  <article class="event-card">
+                    <div class="event-date-col">
+                      <span class="event-date">{event.data.date}</span>
+                      <span class="event-city">{event.data.city}</span>
+                    </div>
+                    
+                    <div class="event-info-col">
+                      <h3 class="event-title">{event.data.title}</h3>
+                      <p class="event-venue">{event.data.venue}</p>
+                      {event.data.description && <p class="event-desc">{event.data.description}</p>}
+                    </div>
+
+                    <div class="event-action-col">
+                      <a href={event.data.ticketUrl || "#"} class="btn btn-rsvp">
+                        RSVP / Tickets
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div class="section-foot-action">
+                <a href="#about" class="btn btn-outline">View All Dates</a>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      // 2. FIERCE MERCH & EDITIONS
+      if (sec.id === 'merch' && merch.length > 0) {
+        return (
+          <section id="merch" class="section merch-section">
+            <div class="container">
+              <div class="section-heading">
+                <h2 class="title-massive">Fierce Merch</h2>
+                <p class="section-lead">Official tour editions, silk posters, and stage artifacts</p>
+              </div>
+
+              <div class="merch-grid">
+                {merch.map((item) => (
+                  <div class="merch-card">
+                    <div class="merch-img-box">
+                      <img src={item.data.image} alt={item.data.title} loading="lazy" decoding="async" />
+                      {item.data.ribbon && <span class="merch-ribbon">{item.data.ribbon}</span>}
+                    </div>
+                    <div class="merch-details">
+                      <h3 class="merch-title">{item.data.title}</h3>
+                      <span class="merch-price">{item.data.price}</span>
+                      <a href={item.data.link || "#"} class="merch-btn">Shop Now</a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div class="section-foot-action">
+                <a href="#events" class="btn btn-outline">Shop All Merch</a>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      // 3. ABOUT / FEELING THE FANTASY
+      if (sec.id === 'about') {
+        return (
+          <section id="about" class="section about-section">
+            <div class="container">
+              <div class="section-heading">
+                <h2 class="title-massive">Feeling the Fantasy</h2>
+                <p class="section-lead">The philosophy and bodily resonance behind the work</p>
+              </div>
+
+              <div class="about-grid">
+                <div class="about-video-box">
+                  <img src="/assets/images/artist.jpg" alt="Performance Teaser" class="video-poster" loading="lazy" decoding="async" />
+                  <button type="button" class="video-overlay" aria-label="Play Performance Teaser">
+                    <span class="play-btn-circle" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                      </svg>
+                    </span>
+                    <span class="video-callout">Play Performance Teaser</span>
+                  </button>
+                </div>
+
+                <div class="about-copy-box">
+                  <h3 class="about-subheading">All About Metamorphosis</h3>
+                  <blockquote class="about-quote">
+                    “Transformation is not an escape from bodily form, but an explosive convergence into radical presence.”
+                  </blockquote>
+                  <p class="about-para">
+                    Metamorphosis is an immersive contemporary physical theater piece where choreography, architectural sculpture, and synthetic sound merge into a relentless celebration of transformation.
+                  </p>
+                  <p class="about-para">
+                    Conceived between experimental rehearsal studios and gallery halls, this production pushes the limits of human endurance and visual illusion.
+                  </p>
+                  <div class="about-actions">
+                    <a href="#events" class="btn btn-pink">Book for Season</a>
+                    <a href="/admin/" class="btn btn-outline">Edit in CMS</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      // 4. MEDIA GALLERY
+      if (sec.id === 'gallery' && gallery.length > 0) {
+        return (
+          <section id="gallery" class="section gallery-section">
+            <div class="container">
+              <div class="section-heading">
+                <h2 class="title-massive">Media</h2>
+                <p class="section-lead">Stage chronicles, rehearsals & live performances</p>
+              </div>
+
+              <div class="gallery-grid">
+                {gallery.map((photo) => (
+                  <button
+                    type="button"
+                    class="gallery-item"
+                    aria-label={`View ${photo.data.title} full size`}
+                    data-gallery-src={photo.data.image}
+                    data-gallery-title={photo.data.title}
+                    data-gallery-caption={photo.data.caption || ''}
+                  >
+                    <img src={photo.data.image} alt={photo.data.title} loading="lazy" decoding="async" />
+                    <span class="gallery-hover-overlay">
+                      <span class="gallery-photo-title">{photo.data.title}</span>
+                      {photo.data.caption && <span class="gallery-photo-caption">{photo.data.caption}</span>}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="section-foot-action">
+                <a href="#events" class="btn btn-outline">View All Media</a>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      // 5. AUDIENCE REVIEWS / CRITICS ("FROM OUR AUDIENCE")
+      if (sec.id === 'critics' && testimonials.length > 0) {
+        return (
+          <section id="critics" class="section critics-section">
+            <div class="container">
+              <div class="section-heading">
+                <h2 class="title-massive">From Our Audience</h2>
+                <p class="section-lead">Voices from those who witnessed the transformation</p>
+              </div>
+
+              <div class="critics-grid">
+                {testimonials.map((review) => {
+                  const rating = Math.max(1, Math.min(5, review.data.rating ?? 5));
+                  return (
+                    <article class="critic-card">
+                      <div class="critic-rating" role="img" aria-label={`${rating} out of 5 stars`}>
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <span class={`critic-star${i < rating ? ' is-filled' : ''}`} aria-hidden="true">★</span>
+                        ))}
+                      </div>
+                      <blockquote class="critic-quote">“{review.data.quote}”</blockquote>
+                      <div class="critic-author">
+                        <span class="critic-author-name">{review.data.author}</span>
+                        {review.data.role && <span class="critic-author-role">{review.data.role}</span>}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      // 6. NEWSLETTER CARD ("STAY UP TO DATE")
+      if (sec.id === 'newsletter') {
+        return (
+          <section id="newsletter" class="section newsletter-section">
+            <div class="container">
+              <div class="newsletter-card">
+                <div class="newsletter-content">
+                  <h2 class="newsletter-title">Stay Up To Date</h2>
+                  <p class="newsletter-desc">
+                    Subscribe to receive secret tour dates, rehearsal previews, and exclusive ticket drops directly to your inbox.
+                  </p>
+                  <form class="newsletter-form" id="newsletter-form">
+                    <label for="newsletter-email" class="sr-only">Email address</label>
+                    <input
+                      id="newsletter-email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      inputmode="email"
+                      placeholder="Enter your email here *"
+                      required
+                      class="newsletter-input"
+                    />
+                    <button type="submit" class="btn btn-join">Join</button>
+                  </form>
+                  <p id="newsletter-status" class="newsletter-status" role="status" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      return null;
+    })}
+  </main>
+
+  <Footer
+    brandName={performanceInfo.brandName}
+    footerLinks={footerLinks}
+    instagramUrl={performanceInfo.instagramUrl}
+    youtubeUrl={performanceInfo.youtubeUrl}
+    facebookUrl={performanceInfo.facebookUrl}
+    telegramUrl={performanceInfo.telegramUrl}
+  />
+
+  <GalleryLightbox />
+
+  <script is:inline>
+    function setupNewsletterForm() {
+      const form = document.getElementById('newsletter-form');
+      const status = document.getElementById('newsletter-status');
+      if (!form || !status) return;
+      if (form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        status.textContent = 'Thank you for subscribing! We will be in touch soon.';
+        form.reset();
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupNewsletterForm);
+    } else {
+      setupNewsletterForm();
+    }
+    document.addEventListener('astro:page-load', setupNewsletterForm);
+
+    function setupHeroMagnetic() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.hero-cta-group .btn').forEach((btn) => {
+        if (btn.dataset.magnetic === 'true') return;
+        btn.dataset.magnetic = 'true';
+        const strength = 0.28;
+        btn.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          const r = btn.getBoundingClientRect();
+          const x = e.clientX - (r.left + r.width / 2);
+          const y = e.clientY - (r.top + r.height / 2);
+          btn.style.setProperty('--mx', `${(x * strength).toFixed(1)}px`);
+          btn.style.setProperty('--my', `${(y * strength).toFixed(1)}px`);
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.setProperty('--mx', '0px');
+          btn.style.setProperty('--my', '0px');
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupHeroMagnetic);
+    } else {
+      setupHeroMagnetic();
+    }
+    document.addEventListener('astro:page-load', setupHeroMagnetic);
+  </script>
+</Layout>

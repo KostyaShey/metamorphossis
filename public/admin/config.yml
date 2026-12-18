@@ -1,0 +1,383 @@
+# Decap CMS Configuration for Metamorphossis
+# Documentation: https://decapcms.org/docs/configuration-options/
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Enable local backend proxy for local development (`npx decap-server`)
+local_backend: true
+
+# Media storage configuration
+media_folder: "public/assets/uploads"
+public_folder: "/assets/uploads"
+
+publish_mode: simple
+
+collections:
+  - name: "performance_info"
+    label: "Global Settings & Theme"
+    description: "Global site settings, SEO, and visual theme"
+    files:
+      - file: "src/data/settings/global.json"
+        label: "Global Settings"
+        name: "global_settings"
+        description: "Page-level settings shared across the site"
+        fields:
+          # Page Sections Order and Visibility Controls
+          - label: "Landing Page Collections / Sections Order & Visibility"
+            name: "sectionsOrder"
+            widget: "list"
+            summary: "{{fields.label}} [{{fields.id}}] — {{#fields.enabled}}Visible{{/fields.enabled}}{{^fields.enabled}}Hidden{{/fields.enabled}} (Order: {{fields.order}})"
+            fields:
+              - label: "Section Key"
+                name: "id"
+                widget: "select"
+                options:
+                  - { label: "Upcoming Events / Shows", value: "events" }
+                  - { label: "Fierce Merch & Editions", value: "merch" }
+                  - { label: "About / Feeling the Fantasy", value: "about" }
+                  - { label: "Media Gallery", value: "gallery" }
+                  - { label: "Audience Reviews (From Our Audience)", value: "critics" }
+                  - { label: "Newsletter (Stay Up To Date)", value: "newsletter" }
+              - { label: "Nav Label", name: "label", widget: "string", default: "Section" }
+              - { label: "Visible on Page (Show / Hide)", name: "enabled", widget: "boolean", default: true }
+              - { label: "Display Order", name: "order", widget: "number", default: 1, value_type: "int" }
+
+          - label: "SEO & Social Sharing"
+            name: "seo"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Site Name", name: "siteName", widget: "string", default: "Metamorphossis" }
+              - { label: "Meta Title", name: "metaTitle", widget: "string", default: "Metamorphossis — Dance Performance", hint: "Shown in browser tabs and search results" }
+              - { label: "Meta Description", name: "metaDescription", widget: "text", default: "Metamorphossis is an evocative contemporary dance and physical theater production exploring transformation, bodily sculpture, and theatrical resonance." }
+              - { label: "Meta Keywords", name: "metaKeywords", widget: "string", default: "Metamorphossis, contemporary dance, physical theater, dance performance, live performance, performing arts", hint: "Comma-separated keywords" }
+              - { label: "Author", name: "author", widget: "string", default: "Metamorphossis" }
+              - label: "Search Engine Robots"
+                name: "robots"
+                widget: "select"
+                default: "index, follow"
+                options:
+                  - { label: "Index & Follow", value: "index, follow" }
+                  - { label: "No Index & No Follow", value: "noindex, nofollow" }
+                  - { label: "No Index, Follow", value: "noindex, follow" }
+                  - { label: "Index, No Follow", value: "index, nofollow" }
+              - { label: "Canonical URL", name: "canonicalUrl", widget: "string", default: "https://metamorphossis.art/" }
+              - { label: "Browser Theme Color", name: "themeColor", widget: "color", default: "#050505" }
+              - label: "Open Graph Type"
+                name: "ogType"
+                widget: "select"
+                default: "website"
+                options:
+                  - { label: "Website", value: "website" }
+                  - { label: "Article", value: "article" }
+              - { label: "Open Graph Title", name: "ogTitle", widget: "string", default: "Metamorphossis — Dance Performance" }
+              - { label: "Open Graph Description", name: "ogDescription", widget: "text", default: "An evocative physical journey exploring transformation, bodily sculpture, and theatrical resonance." }
+              - { label: "Open Graph Image Path", name: "ogImage", widget: "string", default: "/assets/images/hero.jpg", hint: "Relative path or absolute URL to the share image" }
+              - { label: "Open Graph Image Alt Text", name: "ogImageAlt", widget: "string", default: "Metamorphossis contemporary dance performance on stage" }
+              - label: "Twitter Card Type"
+                name: "twitterCard"
+                widget: "select"
+                default: "summary_large_image"
+                options:
+                  - { label: "Summary Large Image", value: "summary_large_image" }
+                  - { label: "Summary", value: "summary" }
+              - { label: "Twitter Title", name: "twitterTitle", widget: "string", default: "Metamorphossis — Dance Performance" }
+              - { label: "Twitter Description", name: "twitterDescription", widget: "text", default: "An evocative physical journey exploring transformation, bodily sculpture, and theatrical resonance." }
+              - { label: "Twitter Image Path", name: "twitterImage", widget: "string", default: "/assets/images/hero.jpg" }
+              - { label: "Twitter Image Alt Text", name: "twitterImageAlt", widget: "string", default: "Metamorphossis contemporary dance performance on stage" }
+
+      - file: "src/data/settings/theme.json"
+        label: "Colors & Visual Theme"
+        name: "theme_settings"
+        description: "Color pickers grouped by page component"
+        fields:
+          - label: "Global / Shared Colors"
+            name: "global"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Page Background Color", name: "backgroundColor", widget: "color", default: "#050505" }
+              - { label: "Cards & Panels Surface Color", name: "cardBackgroundColor", widget: "color", default: "#111015" }
+              - { label: "Primary Accent (Buttons, Highlights, Ribbons)", name: "primaryAccent", widget: "color", default: "#ea4686" }
+              - { label: "Secondary Accent (Purple Badges, Newsletter Join)", name: "secondaryAccent", widget: "color", default: "#4b2086" }
+              - { label: "Gold Accent (Prices, Slogan Text)", name: "highlightAccent", widget: "color", default: "#facd66" }
+              - { label: "Primary Text Color", name: "textColor", widget: "color", default: "#ffffff" }
+              - { label: "Muted Text Color", name: "textMutedColor", widget: "color", default: "#b3b0bc" }
+              - { label: "Borders & Subtle Dividers", name: "borderColor", widget: "color", default: "rgba(255, 255, 255, 0.12)", enableAlpha: true }
+
+          - label: "Header"
+            name: "header"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Header Background", name: "headerBackground", widget: "color", default: "rgba(5, 5, 5, 0.88)", enableAlpha: true }
+              - { label: "Header Icon Color", name: "headerIconColor", widget: "color", default: "#4b2086" }
+              - { label: "Header Icon Hover Color", name: "headerIconHoverColor", widget: "color", default: "#ea4686" }
+
+          - label: "Menu / Drawer"
+            name: "menu"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Menu Backdrop Color", name: "menuBackdropColor", widget: "color", default: "rgba(5, 5, 5, 0.75)", enableAlpha: true }
+              - { label: "Menu Panel Background", name: "menuPanelBackground", widget: "color", default: "#08070d" }
+              - { label: "Menu Text Color", name: "menuTextColor", widget: "color", default: "#ffffff" }
+              - { label: "Menu Accent / Hover Color", name: "menuAccentColor", widget: "color", default: "#ea4686" }
+              - { label: "Menu Muted Text Color", name: "menuMutedTextColor", widget: "color", default: "rgba(255, 255, 255, 0.7)", enableAlpha: true }
+              - { label: "Menu Border Color", name: "menuBorderColor", widget: "color", default: "rgba(255, 255, 255, 0.08)", enableAlpha: true }
+
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Hero Eyebrow Color", name: "heroEyebrowColor", widget: "color", default: "#ea4686" }
+              - { label: "Hero Title Color", name: "heroTitleColor", widget: "color", default: "#ffffff" }
+              - { label: "Hero Title Accent Color", name: "heroTitleAccentColor", widget: "color", default: "#ea4686" }
+              - { label: "Hero Slogan Background", name: "heroSloganBackground", widget: "color", default: "#4b2086" }
+              - { label: "Hero Slogan Text Color", name: "heroSloganTextColor", widget: "color", default: "#facd66" }
+              - { label: "Hero Description Color", name: "heroDescriptionColor", widget: "color", default: "rgba(255, 255, 255, 0.9)", enableAlpha: true }
+
+          - label: "Upcoming Events"
+            name: "events"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Event Card Background", name: "eventsCardBackground", widget: "color", default: "#111015" }
+              - { label: "Event Card Border Color", name: "eventsCardBorderColor", widget: "color", default: "rgba(255, 255, 255, 0.12)", enableAlpha: true }
+              - { label: "Event Accent Color", name: "eventsAccentColor", widget: "color", default: "#ea4686" }
+              - { label: "Event Text Color", name: "eventsTextColor", widget: "color", default: "#ffffff" }
+              - { label: "Event Muted Text Color", name: "eventsMutedTextColor", widget: "color", default: "#b3b0bc" }
+              - { label: "Event Button Background", name: "eventsButtonBackground", widget: "color", default: "#ea4686" }
+              - { label: "Event Button Text Color", name: "eventsButtonTextColor", widget: "color", default: "#ffffff" }
+
+          - label: "Fierce Merch"
+            name: "merch"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Merch Card Background", name: "merchCardBackground", widget: "color", default: "#111015" }
+              - { label: "Merch Card Border Color", name: "merchCardBorderColor", widget: "color", default: "rgba(255, 255, 255, 0.12)", enableAlpha: true }
+              - { label: "Merch Accent Color", name: "merchAccentColor", widget: "color", default: "#ea4686" }
+              - { label: "Merch Price Color", name: "merchPriceColor", widget: "color", default: "#facd66" }
+              - { label: "Merch Text Color", name: "merchTextColor", widget: "color", default: "#ffffff" }
+              - { label: "Merch Image Background", name: "merchImageBackground", widget: "color", default: "#1a1818" }
+
+          - label: "About / Feeling the Fantasy"
+            name: "about"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "About Panel Background", name: "aboutPanelBackground", widget: "color", default: "#111015" }
+              - { label: "About Panel Border Color", name: "aboutPanelBorderColor", widget: "color", default: "rgba(255, 255, 255, 0.1)", enableAlpha: true }
+              - { label: "About Accent Color", name: "aboutAccentColor", widget: "color", default: "#ea4686" }
+              - { label: "About Text Color", name: "aboutTextColor", widget: "color", default: "#ffffff" }
+              - { label: "About Muted Text Color", name: "aboutMutedTextColor", widget: "color", default: "rgba(255, 255, 255, 0.8)", enableAlpha: true }
+              - { label: "Play Button Background", name: "aboutPlayButtonBackground", widget: "color", default: "#ea4686" }
+              - { label: "Play Button Icon Color", name: "aboutPlayButtonTextColor", widget: "color", default: "#ffffff" }
+
+          - label: "Media Gallery"
+            name: "gallery"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Gallery Item Background", name: "galleryItemBackground", widget: "color", default: "#111015" }
+              - { label: "Gallery Title Color", name: "galleryTitleColor", widget: "color", default: "#ffffff" }
+              - { label: "Gallery Accent Color", name: "galleryAccentColor", widget: "color", default: "#ea4686" }
+
+          - label: "Media Lightbox"
+            name: "lightbox"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Lightbox Backdrop Color", name: "lightboxBackdropColor", widget: "color", default: "rgba(5, 5, 5, 0.92)", enableAlpha: true }
+              - { label: "Lightbox Image Border Color", name: "lightboxImageBorderColor", widget: "color", default: "rgba(255, 255, 255, 0.12)", enableAlpha: true }
+              - { label: "Close Button Background", name: "lightboxCloseBackground", widget: "color", default: "rgba(8, 7, 13, 0.85)", enableAlpha: true }
+              - { label: "Close Button Icon Color", name: "lightboxCloseTextColor", widget: "color", default: "#ffffff" }
+              - { label: "Close Button Border Color", name: "lightboxCloseBorderColor", widget: "color", default: "rgba(255, 255, 255, 0.35)", enableAlpha: true }
+              - { label: "Close Button Hover Background", name: "lightboxCloseHoverBackground", widget: "color", default: "#ea4686" }
+              - { label: "Close Button Hover Icon Color", name: "lightboxCloseHoverTextColor", widget: "color", default: "#ffffff" }
+              - { label: "Caption Text Color", name: "lightboxCaptionColor", widget: "color", default: "#ffffff" }
+
+          - label: "Audience Reviews (From Our Audience)"
+            name: "critics"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Review Card Background", name: "criticsCardBackground", widget: "color", default: "#111015" }
+              - { label: "Review Card Border Color", name: "criticsCardBorderColor", widget: "color", default: "rgba(255, 255, 255, 0.12)", enableAlpha: true }
+              - { label: "Review Accent Color", name: "criticsAccentColor", widget: "color", default: "#ea4686" }
+              - { label: "Review Text Color", name: "criticsTextColor", widget: "color", default: "#ffffff" }
+              - { label: "Review Muted Text Color", name: "criticsMutedTextColor", widget: "color", default: "#b3b0bc" }
+              - { label: "Review Star Color", name: "criticsStarColor", widget: "color", default: "#facd66" }
+
+          - label: "Newsletter"
+            name: "newsletter"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Newsletter Card Background", name: "newsletterBackground", widget: "color", default: "#eaf3ff" }
+              - { label: "Newsletter Card Text Color", name: "newsletterTextColor", widget: "color", default: "#1a1818" }
+              - { label: "Newsletter Title Color", name: "newsletterTitleColor", widget: "color", default: "#4b2086" }
+              - { label: "Newsletter Description Color", name: "newsletterDescriptionColor", widget: "color", default: "#4a4754" }
+              - { label: "Newsletter Input Background", name: "newsletterInputBackground", widget: "color", default: "#ffffff" }
+              - { label: "Newsletter Input Text Color", name: "newsletterInputTextColor", widget: "color", default: "#1a1818" }
+              - { label: "Newsletter Button Background", name: "newsletterButtonBackground", widget: "color", default: "#4b2086" }
+              - { label: "Newsletter Button Text Color", name: "newsletterButtonTextColor", widget: "color", default: "#ffffff" }
+              - { label: "Newsletter Button Hover Background", name: "newsletterButtonHoverBackground", widget: "color", default: "#ea4686" }
+
+          - label: "Footer"
+            name: "footer"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Footer Background", name: "footerBackground", widget: "color", default: "#020202" }
+              - { label: "Footer Text Color", name: "footerTextColor", widget: "color", default: "#ffffff" }
+              - { label: "Footer Muted / Link Color", name: "footerMutedTextColor", widget: "color", default: "rgba(255, 255, 255, 0.65)", enableAlpha: true }
+              - { label: "Footer Accent Color", name: "footerAccentColor", widget: "color", default: "#ea4686" }
+
+          - label: "Pinned Book Tab"
+            name: "bookTab"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Book Tab Background", name: "bookTabBackground", widget: "color", default: "#ea4686" }
+              - { label: "Book Tab Text Color", name: "bookTabTextColor", widget: "color", default: "#ffffff" }
+              - { label: "Book Tab Hover Background", name: "bookTabHoverBackground", widget: "color", default: "#4b2086" }
+
+          - label: "Custom Sections"
+            name: "customSections"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Custom Section Text Color", name: "customSectionTextColor", widget: "color", default: "rgba(255, 255, 255, 0.85)", enableAlpha: true }
+              - { label: "Custom Section Heading Color", name: "customSectionHeadingColor", widget: "color", default: "#ea4686" }
+
+          - label: "Shared Buttons"
+            name: "buttons"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "Primary Button Background", name: "buttonPrimaryBackground", widget: "color", default: "#ea4686" }
+              - { label: "Primary Button Text Color", name: "buttonPrimaryText", widget: "color", default: "#ffffff" }
+              - { label: "Secondary Button Background", name: "buttonSecondaryBackground", widget: "color", default: "#4b2086" }
+              - { label: "Secondary Button Text Color", name: "buttonSecondaryText", widget: "color", default: "#ffffff" }
+              - { label: "Light Button Background", name: "buttonLightBackground", widget: "color", default: "#ffffff" }
+              - { label: "Light Button Text Color", name: "buttonLightText", widget: "color", default: "#050505" }
+              - { label: "Outline Button Border Color", name: "buttonOutlineBorder", widget: "color", default: "rgba(255, 255, 255, 0.3)", enableAlpha: true }
+              - { label: "Outline Button Text Color", name: "buttonOutlineText", widget: "color", default: "#ffffff" }
+
+  - name: "hero_info"
+    label: "Hero Settings"
+    description: "Hero branding, copy, CTA, season dates, and social links"
+    files:
+      - file: "src/data/settings/performance.json"
+        label: "Hero & Performance Settings"
+        name: "hero_settings"
+        description: "Hero copy, CTA, season dates, and social links"
+        fields:
+          - { label: "Brand Display Name", name: "brandName", widget: "string", default: "METAMORPHOSSIS" }
+          - { label: "Hero Eyebrow", name: "eyebrow", widget: "string", default: "FROM THE HOUSE OF MORGANA" }
+          - { label: "Hero Title Line 1", name: "titleLine1", widget: "string", default: "META" }
+          - { label: "Hero Title Line 2", name: "titleLine2", widget: "string", default: "MORPHOSIS" }
+          - { label: "Hero Slogan", name: "slogan", widget: "string", default: "LET THEM HAVE IT" }
+          - { label: "Hero Subtitle / Description", name: "tagline", widget: "string", default: "An evocative physical journey exploring transformation, bodily sculpture, and theatrical resonance." }
+          - { label: "Hero Background Image", name: "heroImage", widget: "string", default: "/assets/images/hero.jpg" }
+          - { label: "Primary CTA Label", name: "primaryCtaLabel", widget: "string", default: "BOOK ME" }
+          - { label: "Primary CTA Link", name: "primaryCtaUrl", widget: "string", default: "#events" }
+          - { label: "Season / Dates", name: "dates", widget: "string", default: "Season 2026 / 2027" }
+          - { label: "Contact Email", name: "contactEmail", widget: "string", default: "info@metamorphossis.art" }
+          - { label: "Instagram URL", name: "instagramUrl", widget: "string", required: false, default: "https://instagram.com" }
+          - { label: "YouTube URL", name: "youtubeUrl", widget: "string", required: false, default: "https://youtube.com" }
+          - { label: "Facebook URL", name: "facebookUrl", widget: "string", required: false, default: "https://facebook.com" }
+          - { label: "Telegram URL", name: "telegramUrl", widget: "string", required: false, default: "https://t.me/" }
+
+  - name: "events"
+    label: "Upcoming Events & Shows"
+    label_singular: "Event"
+    folder: "src/content/events"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{date}} — {{title}} ({{city}}) [{{#enabled}}Visible{{/enabled}}{{^enabled}}Hidden{{/enabled}}]"
+    sortable_fields: ["order", "date", "title"]
+    fields:
+      - { label: "Event Title", name: "title", widget: "string" }
+      - { label: "Visible on Page", name: "enabled", widget: "boolean", default: true }
+      - { label: "Display Order", name: "order", widget: "number", default: 1, value_type: "int" }
+      - { label: "Date & Time", name: "date", widget: "string", hint: "e.g., Fri, Nov 12 • 8:00 PM" }
+      - { label: "Venue Name", name: "venue", widget: "string" }
+      - { label: "City & Location", name: "city", widget: "string" }
+      - { label: "Event Description", name: "description", widget: "string", required: false }
+      - { label: "Ticket Link", name: "ticketUrl", widget: "string", default: "#" }
+
+  - name: "merch"
+    label: "Merch & Editions"
+    label_singular: "Product"
+    folder: "src/content/merch"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} — {{price}} [{{#enabled}}Visible{{/enabled}}{{^enabled}}Hidden{{/enabled}}]"
+    fields:
+      - { label: "Product Name", name: "title", widget: "string" }
+      - { label: "Visible on Page", name: "enabled", widget: "boolean", default: true }
+      - { label: "Display Order", name: "order", widget: "number", default: 1, value_type: "int" }
+      - { label: "Price", name: "price", widget: "string", default: "€25.00" }
+      - { label: "Product Image", name: "image", widget: "string", default: "/assets/images/hero.jpg" }
+      - { label: "Badge Ribbon", name: "ribbon", widget: "string", required: false, hint: "e.g., NEW, LIMITED, BESTSELLER" }
+      - { label: "Product Link", name: "link", widget: "string", default: "#" }
+
+  - name: "gallery"
+    label: "Media Gallery"
+    label_singular: "Media Photo"
+    folder: "src/content/gallery"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} [{{#enabled}}Visible{{/enabled}}{{^enabled}}Hidden{{/enabled}}]"
+    fields:
+      - { label: "Title / Caption", name: "title", widget: "string" }
+      - { label: "Visible on Page", name: "enabled", widget: "boolean", default: true }
+      - { label: "Display Order", name: "order", widget: "number", default: 1, value_type: "int" }
+      - { label: "Photo Image", name: "image", widget: "string", default: "/assets/images/performance-1.jpg" }
+      - { label: "Caption", name: "caption", widget: "string", required: false }
+
+  - name: "testimonials"
+    label: "Audience Reviews (From Our Audience)"
+    label_singular: "Audience Review"
+    folder: "src/content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{author}} — {{rating}}★ [{{#enabled}}Visible{{/enabled}}{{^enabled}}Hidden{{/enabled}}]"
+    sortable_fields: ["order", "author", "rating"]
+    fields:
+      - { label: "Quote / Review", name: "quote", widget: "text" }
+      - { label: "Reviewer Name", name: "author", widget: "string" }
+      - { label: "Reviewer Role / Note", name: "role", widget: "string", required: false, hint: "e.g., Audience Member, Opening Night" }
+      - { label: "Star Rating (1-5)", name: "rating", widget: "number", default: 5, value_type: "int", min: 1, max: 5 }
+      - { label: "Visible on Page", name: "enabled", widget: "boolean", default: true }
+      - { label: "Display Order", name: "order", widget: "number", default: 1, value_type: "int" }
+
+  - name: "footer_links"
+    label: "Footer Links"
+    label_singular: "Footer Link"
+    folder: "src/content/footer-links"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{label}} → #{{sectionKey}} [{{#enabled}}Visible{{/enabled}}{{^enabled}}Hidden{{/enabled}}]"
+    sortable_fields: ["order", "label", "sectionKey"]
+    fields:
+      - { label: "Link Label", name: "label", widget: "string" }
+      - { label: "Page Area Key (Anchor)", name: "sectionKey", widget: "string", hint: "Anchor id of the section, e.g., events, about, gallery, critics, newsletter" }
+      - { label: "Visible in Footer", name: "enabled", widget: "boolean", default: true }
+      - { label: "Display Order", name: "order", widget: "number", default: 1, value_type: "int" }

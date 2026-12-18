@@ -1,0 +1,25 @@
+# Build output
+dist/
+
+# Dependencies
+node_modules/
+
+# Astro cache & generated types
+.astro/
+
+# Environment variables
+.env
+.env.*
+
+# Raw source photography (optimized web copies live in public/assets/images)
+material/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / AI tool scratch files
+.aider*
+.vscode/
+.idea/
+*.log

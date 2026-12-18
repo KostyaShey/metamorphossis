@@ -1,0 +1,403 @@
+---
+import '../styles/global.css';
+import themeConfig from '../data/settings/theme.json';
+import globalSettings from '../data/settings/global.json';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Metamorphossis - A Dance Performance" } = Astro.props;
+
+// SEO & social sharing values from Global Settings, with safe fallbacks
+const seoConfig = globalSettings.seo || {};
+const baseUrl = Astro.site?.href || seoConfig.canonicalUrl || 'https://metamorphossis.art/';
+const canonicalUrl = seoConfig.canonicalUrl || baseUrl;
+const toAbsoluteUrl = (path: string) => {
+  if (!path) return '';
+  try {
+    return new URL(path, baseUrl).href;
+  } catch {
+    return path;
+  }
+};
+const metaTitle = seoConfig.metaTitle || title;
+const metaDescription = seoConfig.metaDescription || description;
+const ogTitle = seoConfig.ogTitle || metaTitle;
+const ogDescription = seoConfig.ogDescription || metaDescription;
+const ogImage = toAbsoluteUrl(seoConfig.ogImage || '/assets/images/hero.jpg');
+const ogImageAlt = seoConfig.ogImageAlt || metaTitle;
+const twitterTitle = seoConfig.twitterTitle || ogTitle;
+const twitterDescription = seoConfig.twitterDescription || ogDescription;
+const twitterImage = toAbsoluteUrl(seoConfig.twitterImage || seoConfig.ogImage || '/assets/images/hero.jpg');
+const twitterImageAlt = seoConfig.twitterImageAlt || ogImageAlt;
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'PerformingGroup',
+  name: seoConfig.siteName || 'Metamorphossis',
+  url: canonicalUrl,
+  description: metaDescription,
+  image: ogImage,
+}).replace(/</g, '\\u003c');
+
+// Theme values grouped by component, with fallbacks for each token
+const globalTheme = themeConfig.global || {};
+const headerTheme = themeConfig.header || {};
+const menuTheme = themeConfig.menu || {};
+const heroTheme = themeConfig.hero || {};
+const eventsTheme = themeConfig.events || {};
+const merchTheme = themeConfig.merch || {};
+const aboutTheme = themeConfig.about || {};
+const galleryTheme = themeConfig.gallery || {};
+const lightboxTheme = themeConfig.lightbox || {};
+const criticsTheme = themeConfig.critics || {};
+const newsletterTheme = themeConfig.newsletter || {};
+const footerTheme = themeConfig.footer || {};
+const bookTabTheme = themeConfig.bookTab || {};
+const customSectionsTheme = themeConfig.customSections || {};
+const buttonsTheme = themeConfig.buttons || {};
+
+const theme = {
+  // Global
+  backgroundColor: globalTheme.backgroundColor || '#050505',
+  cardBackgroundColor: globalTheme.cardBackgroundColor || '#111015',
+  primaryAccent: globalTheme.primaryAccent || '#ea4686',
+  secondaryAccent: globalTheme.secondaryAccent || '#4b2086',
+  highlightAccent: globalTheme.highlightAccent || '#facd66',
+  textColor: globalTheme.textColor || '#ffffff',
+  textMutedColor: globalTheme.textMutedColor || '#b3b0bc',
+  borderColor: globalTheme.borderColor || 'rgba(255, 255, 255, 0.12)',
+
+  // Header
+  headerBackground: headerTheme.headerBackground || 'rgba(5, 5, 5, 0.88)',
+  headerIconColor: headerTheme.headerIconColor || '#4b2086',
+  headerIconHoverColor: headerTheme.headerIconHoverColor || '#ea4686',
+
+  // Menu / Drawer
+  menuBackdropColor: menuTheme.menuBackdropColor || 'rgba(5, 5, 5, 0.75)',
+  menuPanelBackground: menuTheme.menuPanelBackground || '#08070d',
+  menuTextColor: menuTheme.menuTextColor || '#ffffff',
+  menuAccentColor: menuTheme.menuAccentColor || '#ea4686',
+  menuMutedTextColor: menuTheme.menuMutedTextColor || 'rgba(255, 255, 255, 0.7)',
+  menuBorderColor: menuTheme.menuBorderColor || 'rgba(255, 255, 255, 0.08)',
+
+  // Hero
+  heroEyebrowColor: heroTheme.heroEyebrowColor || '#ea4686',
+  heroTitleColor: heroTheme.heroTitleColor || '#ffffff',
+  heroTitleAccentColor: heroTheme.heroTitleAccentColor || '#ea4686',
+  heroSloganBackground: heroTheme.heroSloganBackground || '#4b2086',
+  heroSloganTextColor: heroTheme.heroSloganTextColor || '#facd66',
+  heroDescriptionColor: heroTheme.heroDescriptionColor || 'rgba(255, 255, 255, 0.9)',
+
+  // Upcoming Events
+  eventsCardBackground: eventsTheme.eventsCardBackground || '#111015',
+  eventsCardBorderColor: eventsTheme.eventsCardBorderColor || 'rgba(255, 255, 255, 0.12)',
+  eventsAccentColor: eventsTheme.eventsAccentColor || '#ea4686',
+  eventsTextColor: eventsTheme.eventsTextColor || '#ffffff',
+  eventsMutedTextColor: eventsTheme.eventsMutedTextColor || '#b3b0bc',
+  eventsButtonBackground: eventsTheme.eventsButtonBackground || '#ea4686',
+  eventsButtonTextColor: eventsTheme.eventsButtonTextColor || '#ffffff',
+
+  // Merch
+  merchCardBackground: merchTheme.merchCardBackground || '#111015',
+  merchCardBorderColor: merchTheme.merchCardBorderColor || 'rgba(255, 255, 255, 0.12)',
+  merchAccentColor: merchTheme.merchAccentColor || '#ea4686',
+  merchPriceColor: merchTheme.merchPriceColor || '#facd66',
+  merchTextColor: merchTheme.merchTextColor || '#ffffff',
+  merchImageBackground: merchTheme.merchImageBackground || '#1a1818',
+
+  // About
+  aboutPanelBackground: aboutTheme.aboutPanelBackground || '#111015',
+  aboutPanelBorderColor: aboutTheme.aboutPanelBorderColor || 'rgba(255, 255, 255, 0.1)',
+  aboutAccentColor: aboutTheme.aboutAccentColor || '#ea4686',
+  aboutTextColor: aboutTheme.aboutTextColor || '#ffffff',
+  aboutMutedTextColor: aboutTheme.aboutMutedTextColor || 'rgba(255, 255, 255, 0.8)',
+  aboutPlayButtonBackground: aboutTheme.aboutPlayButtonBackground || '#ea4686',
+  aboutPlayButtonTextColor: aboutTheme.aboutPlayButtonTextColor || '#ffffff',
+
+  // Gallery
+  galleryItemBackground: galleryTheme.galleryItemBackground || '#111015',
+  galleryTitleColor: galleryTheme.galleryTitleColor || '#ffffff',
+  galleryAccentColor: galleryTheme.galleryAccentColor || '#ea4686',
+
+  // Media Lightbox
+  lightboxBackdropColor: lightboxTheme.lightboxBackdropColor || 'rgba(5, 5, 5, 0.92)',
+  lightboxImageBorderColor: lightboxTheme.lightboxImageBorderColor || 'rgba(255, 255, 255, 0.12)',
+  lightboxCloseBackground: lightboxTheme.lightboxCloseBackground || 'rgba(8, 7, 13, 0.85)',
+  lightboxCloseTextColor: lightboxTheme.lightboxCloseTextColor || '#ffffff',
+  lightboxCloseBorderColor: lightboxTheme.lightboxCloseBorderColor || 'rgba(255, 255, 255, 0.35)',
+  lightboxCloseHoverBackground: lightboxTheme.lightboxCloseHoverBackground || '#ea4686',
+  lightboxCloseHoverTextColor: lightboxTheme.lightboxCloseHoverTextColor || '#ffffff',
+  lightboxCaptionColor: lightboxTheme.lightboxCaptionColor || '#ffffff',
+
+  // Audience Reviews / Critics
+  criticsCardBackground: criticsTheme.criticsCardBackground || '#111015',
+  criticsCardBorderColor: criticsTheme.criticsCardBorderColor || 'rgba(255, 255, 255, 0.12)',
+  criticsAccentColor: criticsTheme.criticsAccentColor || '#ea4686',
+  criticsTextColor: criticsTheme.criticsTextColor || '#ffffff',
+  criticsMutedTextColor: criticsTheme.criticsMutedTextColor || '#b3b0bc',
+  criticsStarColor: criticsTheme.criticsStarColor || '#facd66',
+
+  // Newsletter
+  newsletterBackground: newsletterTheme.newsletterBackground || '#eaf3ff',
+  newsletterTextColor: newsletterTheme.newsletterTextColor || '#1a1818',
+  newsletterTitleColor: newsletterTheme.newsletterTitleColor || '#4b2086',
+  newsletterDescriptionColor: newsletterTheme.newsletterDescriptionColor || '#4a4754',
+  newsletterInputBackground: newsletterTheme.newsletterInputBackground || '#ffffff',
+  newsletterInputTextColor: newsletterTheme.newsletterInputTextColor || '#1a1818',
+  newsletterButtonBackground: newsletterTheme.newsletterButtonBackground || '#4b2086',
+  newsletterButtonTextColor: newsletterTheme.newsletterButtonTextColor || '#ffffff',
+  newsletterButtonHoverBackground: newsletterTheme.newsletterButtonHoverBackground || '#ea4686',
+
+  // Footer
+  footerBackground: footerTheme.footerBackground || '#020202',
+  footerTextColor: footerTheme.footerTextColor || '#ffffff',
+  footerMutedTextColor: footerTheme.footerMutedTextColor || 'rgba(255, 255, 255, 0.65)',
+  footerAccentColor: footerTheme.footerAccentColor || '#ea4686',
+
+  // Pinned Book Tab
+  bookTabBackground: bookTabTheme.bookTabBackground || '#ea4686',
+  bookTabTextColor: bookTabTheme.bookTabTextColor || '#ffffff',
+  bookTabHoverBackground: bookTabTheme.bookTabHoverBackground || '#4b2086',
+
+  // Custom Sections
+  customSectionTextColor: customSectionsTheme.customSectionTextColor || 'rgba(255, 255, 255, 0.85)',
+  customSectionHeadingColor: customSectionsTheme.customSectionHeadingColor || '#ea4686',
+
+  // Shared Buttons
+  buttonPrimaryBackground: buttonsTheme.buttonPrimaryBackground || '#ea4686',
+  buttonPrimaryText: buttonsTheme.buttonPrimaryText || '#ffffff',
+  buttonSecondaryBackground: buttonsTheme.buttonSecondaryBackground || '#4b2086',
+  buttonSecondaryText: buttonsTheme.buttonSecondaryText || '#ffffff',
+  buttonLightBackground: buttonsTheme.buttonLightBackground || '#ffffff',
+  buttonLightText: buttonsTheme.buttonLightText || '#050505',
+  buttonOutlineBorder: buttonsTheme.buttonOutlineBorder || 'rgba(255, 255, 255, 0.3)',
+  buttonOutlineText: buttonsTheme.buttonOutlineText || '#ffffff',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDescription} />
+    {seoConfig.metaKeywords && <meta name="keywords" content={seoConfig.metaKeywords} />}
+    {seoConfig.author && <meta name="author" content={seoConfig.author} />}
+    <meta name="robots" content={seoConfig.robots || 'index, follow'} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content={seoConfig.themeColor || '#050505'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={seoConfig.ogType || 'website'} />
+    <meta property="og:site_name" content={seoConfig.siteName || 'Metamorphossis'} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content={seoConfig.twitterCard || 'summary_large_image'} />
+    <meta name="twitter:title" content={twitterTitle} />
+    <meta name="twitter:description" content={twitterDescription} />
+    <meta name="twitter:image" content={twitterImage} />
+    <meta name="twitter:image:alt" content={twitterImageAlt} />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={structuredData} />
+
+    <!-- Dynamic Theme Custom Properties from CMS -->
+    <style is:global define:vars={{
+      bgBlack: theme.backgroundColor,
+      bgDarkCard: theme.cardBackgroundColor,
+      colorPink: theme.primaryAccent,
+      colorPurple: theme.secondaryAccent,
+      colorGold: theme.highlightAccent,
+      textWhite: theme.textColor,
+      textMuted: theme.textMutedColor,
+      borderSubtle: theme.borderColor,
+      headerBg: theme.headerBackground,
+      headerIconColor: theme.headerIconColor,
+      headerIconHoverColor: theme.headerIconHoverColor,
+      menuBackdropColor: theme.menuBackdropColor,
+      menuPanelBackground: theme.menuPanelBackground,
+      menuTextColor: theme.menuTextColor,
+      menuAccentColor: theme.menuAccentColor,
+      menuMutedTextColor: theme.menuMutedTextColor,
+      menuBorderColor: theme.menuBorderColor,
+      heroEyebrowColor: theme.heroEyebrowColor,
+      heroTitleColor: theme.heroTitleColor,
+      heroTitleAccentColor: theme.heroTitleAccentColor,
+      heroSloganBackground: theme.heroSloganBackground,
+      heroSloganTextColor: theme.heroSloganTextColor,
+      heroDescriptionColor: theme.heroDescriptionColor,
+      eventsCardBackground: theme.eventsCardBackground,
+      eventsCardBorderColor: theme.eventsCardBorderColor,
+      eventsAccentColor: theme.eventsAccentColor,
+      eventsTextColor: theme.eventsTextColor,
+      eventsMutedTextColor: theme.eventsMutedTextColor,
+      eventsButtonBackground: theme.eventsButtonBackground,
+      eventsButtonTextColor: theme.eventsButtonTextColor,
+      merchCardBackground: theme.merchCardBackground,
+      merchCardBorderColor: theme.merchCardBorderColor,
+      merchAccentColor: theme.merchAccentColor,
+      merchPriceColor: theme.merchPriceColor,
+      merchTextColor: theme.merchTextColor,
+      merchImageBackground: theme.merchImageBackground,
+      aboutPanelBackground: theme.aboutPanelBackground,
+      aboutPanelBorderColor: theme.aboutPanelBorderColor,
+      aboutAccentColor: theme.aboutAccentColor,
+      aboutTextColor: theme.aboutTextColor,
+      aboutMutedTextColor: theme.aboutMutedTextColor,
+      aboutPlayButtonBackground: theme.aboutPlayButtonBackground,
+      aboutPlayButtonTextColor: theme.aboutPlayButtonTextColor,
+      galleryItemBackground: theme.galleryItemBackground,
+      galleryTitleColor: theme.galleryTitleColor,
+      galleryAccentColor: theme.galleryAccentColor,
+      lightboxBackdropColor: theme.lightboxBackdropColor,
+      lightboxImageBorderColor: theme.lightboxImageBorderColor,
+      lightboxCloseBackground: theme.lightboxCloseBackground,
+      lightboxCloseTextColor: theme.lightboxCloseTextColor,
+      lightboxCloseBorderColor: theme.lightboxCloseBorderColor,
+      lightboxCloseHoverBackground: theme.lightboxCloseHoverBackground,
+      lightboxCloseHoverTextColor: theme.lightboxCloseHoverTextColor,
+      lightboxCaptionColor: theme.lightboxCaptionColor,
+      criticsCardBackground: theme.criticsCardBackground,
+      criticsCardBorderColor: theme.criticsCardBorderColor,
+      criticsAccentColor: theme.criticsAccentColor,
+      criticsTextColor: theme.criticsTextColor,
+      criticsMutedTextColor: theme.criticsMutedTextColor,
+      criticsStarColor: theme.criticsStarColor,
+      colorLavender: theme.newsletterBackground,
+      colorNewsletterText: theme.newsletterTextColor,
+      newsletterTitleColor: theme.newsletterTitleColor,
+      newsletterDescriptionColor: theme.newsletterDescriptionColor,
+      newsletterInputBackground: theme.newsletterInputBackground,
+      newsletterInputTextColor: theme.newsletterInputTextColor,
+      newsletterButtonBackground: theme.newsletterButtonBackground,
+      newsletterButtonTextColor: theme.newsletterButtonTextColor,
+      newsletterButtonHoverBackground: theme.newsletterButtonHoverBackground,
+      footerBg: theme.footerBackground,
+      footerTextColor: theme.footerTextColor,
+      footerMutedTextColor: theme.footerMutedTextColor,
+      footerAccentColor: theme.footerAccentColor,
+      bookTabBackground: theme.bookTabBackground,
+      bookTabTextColor: theme.bookTabTextColor,
+      bookTabHoverBackground: theme.bookTabHoverBackground,
+      customSectionTextColor: theme.customSectionTextColor,
+      customSectionHeadingColor: theme.customSectionHeadingColor,
+      buttonPrimaryBackground: theme.buttonPrimaryBackground,
+      buttonPrimaryText: theme.buttonPrimaryText,
+      buttonSecondaryBackground: theme.buttonSecondaryBackground,
+      buttonSecondaryText: theme.buttonSecondaryText,
+      buttonLightBackground: theme.buttonLightBackground,
+      buttonLightText: theme.buttonLightText,
+      buttonOutlineBorder: theme.buttonOutlineBorder,
+      buttonOutlineText: theme.buttonOutlineText,
+    }}>
+      :root {
+        --bg-black: var(--bgBlack) !important;
+        --bg-dark-card: var(--bgDarkCard) !important;
+        --color-pink: var(--colorPink) !important;
+        --color-purple: var(--colorPurple) !important;
+        --color-gold: var(--colorGold) !important;
+        --text-white: var(--textWhite) !important;
+        --text-muted: var(--textMuted) !important;
+        --border-subtle: var(--borderSubtle) !important;
+        --header-bg: var(--headerBg) !important;
+        --header-icon-color: var(--headerIconColor) !important;
+        --header-icon-hover-color: var(--headerIconHoverColor) !important;
+        --menu-backdrop-bg: var(--menuBackdropColor) !important;
+        --menu-panel-bg: var(--menuPanelBackground) !important;
+        --menu-text-color: var(--menuTextColor) !important;
+        --menu-accent-color: var(--menuAccentColor) !important;
+        --menu-muted-text-color: var(--menuMutedTextColor) !important;
+        --menu-border-color: var(--menuBorderColor) !important;
+        --hero-eyebrow-color: var(--heroEyebrowColor) !important;
+        --hero-title-color: var(--heroTitleColor) !important;
+        --hero-title-accent-color: var(--heroTitleAccentColor) !important;
+        --hero-slogan-bg: var(--heroSloganBackground) !important;
+        --hero-slogan-text-color: var(--heroSloganTextColor) !important;
+        --hero-description-color: var(--heroDescriptionColor) !important;
+        --events-card-bg: var(--eventsCardBackground) !important;
+        --events-card-border: var(--eventsCardBorderColor) !important;
+        --events-accent: var(--eventsAccentColor) !important;
+        --events-text-color: var(--eventsTextColor) !important;
+        --events-muted-text: var(--eventsMutedTextColor) !important;
+        --events-btn-bg: var(--eventsButtonBackground) !important;
+        --events-btn-text: var(--eventsButtonTextColor) !important;
+        --merch-card-bg: var(--merchCardBackground) !important;
+        --merch-card-border: var(--merchCardBorderColor) !important;
+        --merch-accent: var(--merchAccentColor) !important;
+        --merch-price-color: var(--merchPriceColor) !important;
+        --merch-text-color: var(--merchTextColor) !important;
+        --merch-image-bg: var(--merchImageBackground) !important;
+        --about-panel-bg: var(--aboutPanelBackground) !important;
+        --about-panel-border: var(--aboutPanelBorderColor) !important;
+        --about-accent: var(--aboutAccentColor) !important;
+        --about-text-color: var(--aboutTextColor) !important;
+        --about-muted-text: var(--aboutMutedTextColor) !important;
+        --about-play-bg: var(--aboutPlayButtonBackground) !important;
+        --about-play-text: var(--aboutPlayButtonTextColor) !important;
+        --gallery-item-bg: var(--galleryItemBackground) !important;
+        --gallery-title-color: var(--galleryTitleColor) !important;
+        --gallery-accent: var(--galleryAccentColor) !important;
+        --lightbox-backdrop-bg: var(--lightboxBackdropColor) !important;
+        --lightbox-image-border: var(--lightboxImageBorderColor) !important;
+        --lightbox-close-bg: var(--lightboxCloseBackground) !important;
+        --lightbox-close-text: var(--lightboxCloseTextColor) !important;
+        --lightbox-close-border: var(--lightboxCloseBorderColor) !important;
+        --lightbox-close-hover-bg: var(--lightboxCloseHoverBackground) !important;
+        --lightbox-close-hover-text: var(--lightboxCloseHoverTextColor) !important;
+        --lightbox-caption-color: var(--lightboxCaptionColor) !important;
+        --critics-card-bg: var(--criticsCardBackground) !important;
+        --critics-card-border: var(--criticsCardBorderColor) !important;
+        --critics-accent: var(--criticsAccentColor) !important;
+        --critics-text-color: var(--criticsTextColor) !important;
+        --critics-muted-text: var(--criticsMutedTextColor) !important;
+        --critics-star-color: var(--criticsStarColor) !important;
+        --color-lavender: var(--colorLavender) !important;
+        --color-newsletter-text: var(--colorNewsletterText) !important;
+        --newsletter-title-color: var(--newsletterTitleColor) !important;
+        --newsletter-description-color: var(--newsletterDescriptionColor) !important;
+        --newsletter-input-bg: var(--newsletterInputBackground) !important;
+        --newsletter-input-text: var(--newsletterInputTextColor) !important;
+        --newsletter-button-bg: var(--newsletterButtonBackground) !important;
+        --newsletter-button-text: var(--newsletterButtonTextColor) !important;
+        --newsletter-button-hover-bg: var(--newsletterButtonHoverBackground) !important;
+        --footer-bg: var(--footerBg) !important;
+        --footer-text-color: var(--footerTextColor) !important;
+        --footer-muted-text: var(--footerMutedTextColor) !important;
+        --footer-accent: var(--footerAccentColor) !important;
+        --book-tab-bg: var(--bookTabBackground) !important;
+        --book-tab-text: var(--bookTabTextColor) !important;
+        --book-tab-hover-bg: var(--bookTabHoverBackground) !important;
+        --custom-section-text-color: var(--customSectionTextColor) !important;
+        --custom-section-heading-color: var(--customSectionHeadingColor) !important;
+        --button-primary-bg: var(--buttonPrimaryBackground) !important;
+        --button-primary-text: var(--buttonPrimaryText) !important;
+        --button-secondary-bg: var(--buttonSecondaryBackground) !important;
+        --button-secondary-text: var(--buttonSecondaryText) !important;
+        --button-light-bg: var(--buttonLightBackground) !important;
+        --button-light-text: var(--buttonLightText) !important;
+        --button-outline-border: var(--buttonOutlineBorder) !important;
+        --button-outline-text: var(--buttonOutlineText) !important;
+      }
+
+      body {
+        background-color: var(--bg-black) !important;
+        color: var(--text-white) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <slot />
+  </body>
+</html>

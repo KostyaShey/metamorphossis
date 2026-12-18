@@ -1,0 +1,285 @@
+/* ==========================================================
+   TOP HEADER BAR
+   ========================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--header-bg, rgba(5, 5, 5, 0.88));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  transition: background 0.3s ease;
+  animation: heroFade 0.9s 0.15s var(--ease, cubic-bezier(0.2, 0.7, 0.1, 1)) both;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 76px;
+}
+
+/* Right Tools: Social Icons & Hamburger */
+.header-right-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.header-soc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--header-icon-color, var(--color-purple, #4b2086));
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.header-soc-btn:hover,
+.header-soc-btn:focus-visible {
+  color: var(--header-icon-hover-color, var(--color-pink, #ea4686));
+  transform: translateY(-2px);
+}
+
+.btn-login-user {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-white, #ffffff);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  transition: color 0.2s ease, opacity 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-login-user:hover {
+  color: var(--color-pink, #ea4686);
+}
+
+.user-avatar-icon {
+  stroke: currentColor;
+}
+
+/* Hamburger Button */
+.menu-hamburger-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 44px;
+  height: 44px;
+  padding: 13px 8px;
+  transition: transform 0.2s ease;
+}
+
+.menu-hamburger-btn:hover {
+  transform: scale(1.08);
+}
+
+.hamburger-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--header-icon-color, var(--color-purple, #4b2086));
+  border-radius: 2px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.menu-hamburger-btn:hover .hamburger-bar {
+  background-color: var(--header-icon-hover-color, var(--color-pink, #ea4686));
+}
+
+/* ==========================================================
+   DRAWER MENU OVERLAY (Full-Screen / Slide-Over Lightbox)
+   ========================================================== */
+.menu-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: var(--menu-backdrop-bg, rgba(5, 5, 5, 0.75));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.menu-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.menu-drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 540px;
+  background: var(--menu-panel-bg, #08070d);
+  border-left: 1px solid var(--menu-border-color, var(--border-subtle, rgba(255, 255, 255, 0.12)));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 3rem;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.9);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-drawer-backdrop.is-open .menu-drawer-panel {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--menu-border-color, rgba(255, 255, 255, 0.08));
+  padding-bottom: 1.5rem;
+}
+
+.drawer-brand-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--menu-text-color, var(--text-white, #ffffff));
+}
+
+.drawer-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--menu-muted-text-color, rgba(255, 255, 255, 0.8));
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.drawer-close-btn:hover {
+  color: var(--menu-text-color, #ffffff);
+  background-color: var(--menu-accent-color, var(--color-pink, #ea4686));
+  transform: rotate(90deg);
+}
+
+.drawer-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+}
+
+.drawer-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.drawer-link {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--menu-text-color, var(--text-white, #ffffff));
+  text-decoration: none;
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.drawer-link:hover {
+  color: var(--menu-accent-color, var(--color-pink, #ea4686));
+  transform: translateX(12px);
+}
+
+.drawer-studio-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--menu-accent-color, var(--color-pink, #ea4686));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================
+   PINNED VERTICAL "BOOK ME" TAB (Matching Wix '#comp-jwud5jpq')
+   ========================================================== */
+.pinned-book-tab {
+  position: fixed;
+  right: -48px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: center center;
+  z-index: 150;
+  width: 150px;
+  height: 46px;
+  background-color: var(--book-tab-bg, var(--color-pink, #ea4686));
+  color: var(--book-tab-text, #ffffff);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 4px 20px rgba(234, 70, 134, 0.45);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+
+.pinned-book-tab:hover {
+  background-color: var(--book-tab-hover-bg, var(--color-purple, #4b2086));
+  box-shadow: 0 4px 25px rgba(75, 32, 134, 0.65);
+  transform: translateY(-50%) rotate(90deg) scale(1.04);
+}
+
+.pinned-book-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .header-right-tools {
+    gap: 0.25rem;
+  }
+  .header-socials {
+    gap: 0;
+  }
+  .menu-drawer-panel {
+    padding: 2rem 1.75rem;
+  }
+  .pinned-book-tab {
+    right: -52px;
+    width: 130px;
+    height: 40px;
+    font-size: 0.75rem;
+  }
+}

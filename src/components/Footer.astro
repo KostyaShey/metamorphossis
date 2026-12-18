@@ -1,0 +1,68 @@
+---
+interface FooterLink {
+  label: string;
+  sectionKey: string;
+}
+
+interface Props {
+  year?: number;
+  brandName?: string;
+  footerLinks?: FooterLink[];
+  instagramUrl?: string;
+  youtubeUrl?: string;
+  facebookUrl?: string;
+  telegramUrl?: string;
+}
+
+const {
+  year = new Date().getFullYear(),
+  brandName = "METAMORPHOSSIS",
+  footerLinks = [],
+  instagramUrl = "https://instagram.com",
+  youtubeUrl = "https://youtube.com",
+  facebookUrl = "https://facebook.com",
+  telegramUrl = "https://t.me/"
+} = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <!-- Top Row: Policies & Navigation -->
+    <nav class="footer-nav" aria-label="Footer navigation">
+      {footerLinks.map((link) => (
+        <a href={`#${link.sectionKey}`} class="foot-link">{link.label}</a>
+      ))}
+      <a href="/admin/" class="foot-link cms-highlight">Content Studio</a>
+    </nav>
+
+    <!-- Social Bar in Footer -->
+    <nav class="footer-socials" aria-label="Social media">
+      {instagramUrl && (
+        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram (opens in new tab)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+      )}
+      {youtubeUrl && (
+        <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube (opens in new tab)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"></polygon></svg>
+        </a>
+      )}
+      {facebookUrl && (
+        <a href={facebookUrl} target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook (opens in new tab)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+        </a>
+      )}
+      {telegramUrl && (
+        <a href={telegramUrl} target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Telegram (opens in new tab)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+        </a>
+      )}
+    </nav>
+
+    <!-- Bottom Signature -->
+    <div class="footer-bottom">
+      <p class="brand-sign">{brandName}</p>
+      <p class="copy-text">© {year} {brandName}. All rights reserved. A Contemporary Dance & Physical Theater Production.</p>
+    </div>
+  </div>
+</footer>

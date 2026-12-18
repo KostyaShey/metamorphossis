@@ -1,0 +1,229 @@
+---
+interface NavItem {
+  id: string;
+  label: string;
+  enabled?: boolean;
+}
+
+interface Props {
+  brandName?: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+  instagramUrl?: string;
+  youtubeUrl?: string;
+  facebookUrl?: string;
+  telegramUrl?: string;
+  navItems?: NavItem[];
+}
+
+const {
+  brandName = "METAMORPHOSSIS",
+  ctaLabel = "BOOK ME",
+  ctaUrl = "#events",
+  instagramUrl = "https://instagram.com",
+  youtubeUrl = "https://youtube.com",
+  facebookUrl = "https://facebook.com",
+  telegramUrl = "https://t.me/",
+  navItems = [
+    { id: "events", label: "Shows", enabled: true },
+    { id: "merch", label: "Fierce Merch", enabled: true },
+    { id: "about", label: "Feeling The Fantasy", enabled: true },
+    { id: "gallery", label: "Media", enabled: true },
+    { id: "newsletter", label: "Stay Up To Date", enabled: true },
+  ]
+} = Astro.props;
+
+// Filter only enabled navigation items
+const visibleNav = navItems.filter(item => item.enabled !== false);
+---
+
+<!-- ========================================================
+     TOP MINIMALIST HEADER (Matching Wix Template #2486)
+     ======================================================== -->
+<header class="site-header">
+  <div class="header-inner container">
+    <!-- Right: Social Icons + Stylized Hamburger Menu Trigger -->
+    <div class="header-right-tools">
+      <nav class="header-socials" aria-label="Social media">
+        {instagramUrl && (
+          <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="header-soc-btn" aria-label="Instagram (opens in new tab)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+        )}
+        {youtubeUrl && (
+          <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" class="header-soc-btn" aria-label="YouTube (opens in new tab)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"></polygon></svg>
+          </a>
+        )}
+        {facebookUrl && (
+          <a href={facebookUrl} target="_blank" rel="noopener noreferrer" class="header-soc-btn" aria-label="Facebook (opens in new tab)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+        )}
+        {telegramUrl && (
+          <a href={telegramUrl} target="_blank" rel="noopener noreferrer" class="header-soc-btn" aria-label="Telegram (opens in new tab)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+          </a>
+        )}
+      </nav>
+      <!-- Stylized Hamburger Menu Trigger (Icon in Royal Purple) -->
+      <button
+        id="menu-toggle-btn"
+        type="button"
+        class="menu-hamburger-btn"
+        aria-label="Open Navigation Menu"
+        aria-expanded="false"
+        aria-controls="site-menu-drawer"
+        aria-haspopup="dialog"
+      >
+        <span class="hamburger-bar bar-1"></span>
+        <span class="hamburger-bar bar-2"></span>
+        <span class="hamburger-bar bar-3"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ========================================================
+     SLIDE-OUT / DRAWER MENU OVERLAY (Wix Template 'ykhf8' Lightbox)
+     ======================================================== -->
+<div id="site-menu-drawer" class="menu-drawer-backdrop" aria-hidden="true">
+  <div class="menu-drawer-panel" role="dialog" aria-modal="true" aria-label="Main Menu">
+    <!-- Drawer Top Controls -->
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="drawer-brand-title">{brandName}</span>
+      </div>
+      <button id="menu-close-btn" type="button" class="drawer-close-btn" aria-label="Close Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Navigation Links (Huge, Expressive Poppins Typography) -->
+    <nav class="drawer-nav" aria-label="Main navigation">
+      <ul class="drawer-menu-list">
+        <li class="drawer-menu-item">
+          <a href="#" class="drawer-link nav-anchor">Home</a>
+        </li>
+        {visibleNav.map((item) => (
+          <li class="drawer-menu-item">
+            <a href={`#${item.id}`} class="drawer-link nav-anchor">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+  </div>
+</div>
+
+<!-- ========================================================
+     PINNED VERTICAL "BOOK ME" TAB (Matching Wix '#comp-jwud5jpq')
+     ======================================================== -->
+<a href={ctaUrl} class="pinned-book-tab" aria-label={ctaLabel} title={ctaLabel}>
+  <span class="pinned-book-text">{ctaLabel}</span>
+</a>
+
+<!-- Client script for Drawer Open / Close Interactions -->
+<script is:inline>
+  function setupSiteDrawer() {
+    const toggleBtn = document.getElementById('menu-toggle-btn');
+    const closeBtn = document.getElementById('menu-close-btn');
+    const drawer = document.getElementById('site-menu-drawer');
+    const panel = drawer ? drawer.querySelector('.menu-drawer-panel') : null;
+    const navAnchors = document.querySelectorAll('.nav-anchor');
+
+    if (!toggleBtn || !drawer || !panel) return;
+    if (drawer.dataset.bound === 'true') return;
+    drawer.dataset.bound = 'true';
+
+    let lastFocused = null;
+
+    function getFocusable() {
+      return Array.from(
+        panel.querySelectorAll('a[href], button:not([disabled])')
+      ).filter((el) => el.offsetParent !== null);
+    }
+
+    function openDrawer() {
+      lastFocused = document.activeElement;
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      } else {
+        toggleBtn.focus();
+      }
+    }
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openDrawer();
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeDrawer();
+      });
+    }
+
+    // Close when clicking outside the panel on the backdrop
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) {
+        closeDrawer();
+      }
+    });
+
+    // Close on Escape and trap keyboard focus inside the open drawer
+    window.addEventListener('keydown', (e) => {
+      if (!drawer.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        closeDrawer();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // Close when navigating to any section
+    navAnchors.forEach((link) => {
+      link.addEventListener('click', () => {
+        closeDrawer();
+      });
+    });
+  }
+
+  // Initialize on load and on Astro page transitions
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupSiteDrawer);
+  } else {
+    setupSiteDrawer();
+  }
+  document.addEventListener('astro:page-load', setupSiteDrawer);
+</script>

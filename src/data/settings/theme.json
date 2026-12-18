@@ -1,0 +1,118 @@
+{
+  "global": {
+    "backgroundColor": "#040404",
+    "cardBackgroundColor": "#88e3e3",
+    "primaryAccent": "#ea4686",
+    "secondaryAccent": "#4b2086",
+    "highlightAccent": "#facd66",
+    "textColor": "#ffffff",
+    "textMutedColor": "#b3b0bc",
+    "borderColor": "rgba(255, 255, 255, 0.12)"
+  },
+  "header": {
+    "headerBackground": "rgba(16, 16, 16, 0.35)",
+    "headerIconColor": "#ffffff",
+    "headerIconHoverColor": "#ea4686"
+  },
+  "menu": {
+    "menuBackdropColor": "rgba(5, 5, 5, 0.75)",
+    "menuPanelBackground": "#08070d",
+    "menuTextColor": "#ffffff",
+    "menuAccentColor": "#ea4686",
+    "menuMutedTextColor": "rgba(255, 255, 255, 0.7)",
+    "menuBorderColor": "rgba(255, 255, 255, 0.08)"
+  },
+  "hero": {
+    "heroEyebrowColor": "#ea4686",
+    "heroTitleColor": "#ffffff",
+    "heroTitleAccentColor": "#ea4686",
+    "heroSloganBackground": "#4b2086",
+    "heroSloganTextColor": "#facd66",
+    "heroDescriptionColor": "rgba(255, 255, 255, 0.9)"
+  },
+  "events": {
+    "eventsCardBackground": "#88e3e3",
+    "eventsCardBorderColor": "rgba(255, 255, 255, 0.12)",
+    "eventsAccentColor": "#ea4686",
+    "eventsTextColor": "#ffffff",
+    "eventsMutedTextColor": "#b3b0bc",
+    "eventsButtonBackground": "#ea4686",
+    "eventsButtonTextColor": "#ffffff"
+  },
+  "merch": {
+    "merchCardBackground": "#88e3e3",
+    "merchCardBorderColor": "rgba(255, 255, 255, 0.12)",
+    "merchAccentColor": "#ea4686",
+    "merchPriceColor": "#facd66",
+    "merchTextColor": "#ffffff",
+    "merchImageBackground": "#1a1818"
+  },
+  "about": {
+    "aboutPanelBackground": "#111015",
+    "aboutPanelBorderColor": "rgba(255, 255, 255, 0.1)",
+    "aboutAccentColor": "#ea4686",
+    "aboutTextColor": "#ffffff",
+    "aboutMutedTextColor": "rgba(255, 255, 255, 0.8)",
+    "aboutPlayButtonBackground": "#ea4686",
+    "aboutPlayButtonTextColor": "#ffffff"
+  },
+  "gallery": {
+    "galleryItemBackground": "#111015",
+    "galleryTitleColor": "#ffffff",
+    "galleryAccentColor": "#ea4686"
+  },
+  "lightbox": {
+    "lightboxBackdropColor": "rgba(5, 5, 5, 0.92)",
+    "lightboxImageBorderColor": "rgba(255, 255, 255, 0.12)",
+    "lightboxCloseBackground": "rgba(8, 7, 13, 0.85)",
+    "lightboxCloseTextColor": "#ffffff",
+    "lightboxCloseBorderColor": "rgba(255, 255, 255, 0.35)",
+    "lightboxCloseHoverBackground": "#ea4686",
+    "lightboxCloseHoverTextColor": "#ffffff",
+    "lightboxCaptionColor": "#ffffff"
+  },
+  "critics": {
+    "criticsCardBackground": "#88e3e3",
+    "criticsCardBorderColor": "rgba(255, 255, 255, 0.12)",
+    "criticsAccentColor": "#ea4686",
+    "criticsTextColor": "#ffffff",
+    "criticsMutedTextColor": "#b3b0bc",
+    "criticsStarColor": "#facd66"
+  },
+  "newsletter": {
+    "newsletterDescriptionColor": "#4a4754",
+    "newsletterTitleColor": "#4b2086",
+    "newsletterInputTextColor": "#1a1818",
+    "newsletterBackground": "#e4b8e0",
+    "newsletterButtonTextColor": "#ffffff",
+    "newsletterButtonBackground": "#4b2086",
+    "newsletterTextColor": "#1a1818",
+    "newsletterInputBackground": "#ffffff",
+    "newsletterButtonHoverBackground": "#ea4686"
+  },
+  "footer": {
+    "footerBackground": "#020202",
+    "footerTextColor": "#ffffff",
+    "footerMutedTextColor": "rgba(255, 255, 255, 0.65)",
+    "footerAccentColor": "#ea4686"
+  },
+  "bookTab": {
+    "bookTabBackground": "#ea4686",
+    "bookTabTextColor": "#ffffff",
+    "bookTabHoverBackground": "#4b2086"
+  },
+  "customSections": {
+    "customSectionTextColor": "rgba(255, 255, 255, 0.85)",
+    "customSectionHeadingColor": "#ea4686"
+  },
+  "buttons": {
+    "buttonPrimaryBackground": "#ea4686",
+    "buttonPrimaryText": "#ffffff",
+    "buttonSecondaryBackground": "#4b2086",
+    "buttonSecondaryText": "#ffffff",
+    "buttonLightBackground": "#ffffff",
+    "buttonLightText": "#050505",
+    "buttonOutlineBorder": "rgba(255, 255, 255, 0.3)",
+    "buttonOutlineText": "#ffffff"
+  }
+}
