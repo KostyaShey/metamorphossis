@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import GalleryLightbox from '../components/GalleryLightbox.astro';
 import { getCollection } from 'astro:content';
+import { withBase } from '../utils/paths';
 import performanceInfo from '../data/settings/performance.json';
 import globalSettings from '../data/settings/global.json';
 
@@ -67,7 +68,7 @@ const footerLinks = rawFooterLinks
     <section class="hero-section">
       <div
         class="hero-bg"
-        style={`background-image: url('${performanceInfo.heroImage || "/assets/images/hero.jpg"}')`}
+        style={`background-image: url('${withBase(performanceInfo.heroImage || "/assets/images/hero.jpg")}')`}
         aria-hidden="true"
       >
         <div class="hero-overlay"></div>
@@ -161,7 +162,7 @@ const footerLinks = rawFooterLinks
                 {merch.map((item) => (
                   <div class="merch-card">
                     <div class="merch-img-box">
-                      <img src={item.data.image} alt={item.data.title} loading="lazy" decoding="async" />
+                      <img src={withBase(item.data.image)} alt={item.data.title} loading="lazy" decoding="async" />
                       {item.data.ribbon && <span class="merch-ribbon">{item.data.ribbon}</span>}
                     </div>
                     <div class="merch-details">
@@ -193,7 +194,7 @@ const footerLinks = rawFooterLinks
 
               <div class="about-grid">
                 <div class="about-video-box">
-                  <img src="/assets/images/artist.jpg" alt="Performance Teaser" class="video-poster" loading="lazy" decoding="async" />
+                  <img src={withBase('/assets/images/artist.jpg')} alt="Performance Teaser" class="video-poster" loading="lazy" decoding="async" />
                   <button type="button" class="video-overlay" aria-label="Play Performance Teaser">
                     <span class="play-btn-circle" aria-hidden="true">
                       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
@@ -217,7 +218,7 @@ const footerLinks = rawFooterLinks
                   </p>
                   <div class="about-actions">
                     <a href="#events" class="btn btn-pink">Book for Season</a>
-                    <a href="/admin/" class="btn btn-outline">Edit in CMS</a>
+                    <a href={withBase('/admin/')} class="btn btn-outline">Edit in CMS</a>
                   </div>
                 </div>
               </div>
@@ -242,11 +243,11 @@ const footerLinks = rawFooterLinks
                     type="button"
                     class="gallery-item"
                     aria-label={`View ${photo.data.title} full size`}
-                    data-gallery-src={photo.data.image}
+                    data-gallery-src={withBase(photo.data.image)}
                     data-gallery-title={photo.data.title}
                     data-gallery-caption={photo.data.caption || ''}
                   >
-                    <img src={photo.data.image} alt={photo.data.title} loading="lazy" decoding="async" />
+                    <img src={withBase(photo.data.image)} alt={photo.data.title} loading="lazy" decoding="async" />
                     <span class="gallery-hover-overlay">
                       <span class="gallery-photo-title">{photo.data.title}</span>
                       {photo.data.caption && <span class="gallery-photo-caption">{photo.data.caption}</span>}

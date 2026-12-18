@@ -61,9 +61,10 @@ material/       Raw source photography (local only, ignored by Git)
 - `src/data/settings/theme.json` holds per-component theme colors exposed in the CMS.
 - When adding a component or changing a schema, update both the Astro schema and Decap config, and record architectural decisions in `docs/adr/` (see `AGENTS.md`).
 
-## Deployment Notes
+## Deployment to GitHub Pages
 
-- `astro.config.mjs` currently has `site: 'https://metamorphossis.art'`. Update it if the production domain or GitHub Pages base path differs.
-- Decap CMS in `public/admin/config.yml` uses the `github` backend targeting `kostyashey/metamorphossis` on branch `main`.
-- GitHub authentication in production requires an OAuth client/proxy (for example a Netlify OAuth provider or another external OAuth client; configure `base_url`/`auth_endpoint` under `backend` if needed) or Decap Turbo. For local editing, use `npx decap-server` with `local_backend: true`.
-- The production branch is `main`.
+The `main` branch is deployed automatically by `.github/workflows/deploy.yml`. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. The build publishes Astro's static output from `dist/`. The site is available at `https://kostyashey.github.io/metamorphossis/`; you do not need to buy a domain to use it.
+
+If you purchase a custom domain later, configure it under **Settings → Pages**, add the DNS records GitHub provides at your domain registrar, and update the Astro base/site URL and Decap media paths for the custom domain.
+
+Decap CMS in `public/admin/config.yml` uses the `github` backend targeting `kostyashey/metamorphossis` on branch `main`. Production GitHub login still requires an OAuth client/proxy or Decap Turbo; for local editing, use `npx decap-server` with `local_backend: true`.

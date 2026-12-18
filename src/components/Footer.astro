@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../utils/paths';
+
 interface FooterLink {
   label: string;
   sectionKey: string;
@@ -32,7 +34,7 @@ const {
       {footerLinks.map((link) => (
         <a href={`#${link.sectionKey}`} class="foot-link">{link.label}</a>
       ))}
-      <a href="/admin/" class="foot-link cms-highlight">Content Studio</a>
+      <a href={withBase('/admin/')} class="foot-link cms-highlight">Content Studio</a>
     </nav>
 
     <!-- Social Bar in Footer -->

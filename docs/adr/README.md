@@ -48,3 +48,5 @@ When an AI agent is invoked to make modifications, implement features, or refact
 | [0034](0034-hero-settings-collection.md) | Move Hero Settings to Dedicated Admin Collection | 2026-12-16 | **Accepted** | Created Hero Settings collection; Global collection now holds global + theme |
 | [0035](0035-github-cms-backend.md) | GitHub Backend for Decap CMS | 2026-12-18 | **Accepted** | Switched Decap CMS backend from git-gateway to GitHub with main branch and repo placeholder |
 | [0036](0036-upgrade-astro-typescript-and-patch-advisories.md) | Upgrade Astro and TypeScript and Patch Dependency Advisories | 2026-12-18 | **Accepted** | Upgraded Astro 7.5.2 + TypeScript 7.1.2, overrode vulnerable css-select/css-what, requires Node >=22.23.4 |
+| [0037](0037-github-pages-deployment.md) | Deploy Static Site to GitHub Pages | 2026-12-18 | **Superseded** | Added Actions deployment; its custom-domain configuration was replaced before publication |
+| [0038](0038-github-pages-project-site.md) | Use GitHub Pages Project URL Until Domain Is Acquired | 2026-12-18 | **Accepted** | Publish at kostyashey.github.io/metamorphossis with Astro base-path support |
