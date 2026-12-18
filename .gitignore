@@ -18,8 +18,7 @@ material/
 .DS_Store
 Thumbs.db
 
-# Editor / AI tool scratch files
-.aider*
+# Editor scratch files
 .vscode/
 .idea/
 *.log
