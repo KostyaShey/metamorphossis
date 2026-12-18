@@ -46,3 +46,4 @@ When an AI agent is invoked to make modifications, implement features, or refact
 | [0032](0032-mobile-lightbox-zoom.md) | Mobile Zoom in Enlarged Media Lightbox | 2026-12-16 | **Accepted** | Added pinch/pan/double-tap zoom on lightbox image for mobile |
 | [0033](0033-media-visibility-toggle-fix.md) | Fix Media Visibility Toggle Consistency | 2026-12-16 | **Accepted** | Added explicit enabled flags to media/merch entries and missing caption admin field |
 | [0034](0034-hero-settings-collection.md) | Move Hero Settings to Dedicated Admin Collection | 2026-12-16 | **Accepted** | Created Hero Settings collection; Global collection now holds global + theme |
+| [0035](0035-github-cms-backend.md) | GitHub Backend for Decap CMS | 2026-12-18 | **Accepted** | Switched Decap CMS backend from git-gateway to GitHub with main branch and repo placeholder |

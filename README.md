@@ -64,5 +64,6 @@ material/       Raw source photography (local only, ignored by Git)
 ## Deployment Notes
 
 - `astro.config.mjs` currently has `site: 'https://metamorphossis.art'`. Update it if the production domain or GitHub Pages base path differs.
-- Decap CMS in `public/admin/config.yml` currently uses the `git-gateway` backend. To use GitHub directly (e.g. with GitHub Pages), change it to the `github` backend and set `repo: <owner>/<repository>`.
+- Decap CMS in `public/admin/config.yml` uses the `github` backend targeting `kostyashey/metamorphossis` on branch `main`.
+- GitHub authentication in production requires an OAuth client/proxy (for example a Netlify OAuth provider or another external OAuth client; configure `base_url`/`auth_endpoint` under `backend` if needed) or Decap Turbo. For local editing, use `npx decap-server` with `local_backend: true`.
 - The production branch is `main`.

@@ -2,8 +2,11 @@
 # Documentation: https://decapcms.org/docs/configuration-options/
 
 backend:
-  name: git-gateway
+  name: github
+  repo: kostyashey/metamorphossis
   branch: main
+  # GitHub login in production requires an OAuth proxy; configure base_url/auth_endpoint
+  # if you use an external OAuth client instead of Decap's default provider.
 
 # Enable local backend proxy for local development (`npx decap-server`)
 local_backend: true
